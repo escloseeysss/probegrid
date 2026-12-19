@@ -30,7 +30,7 @@ Copy [examples/checks.json](examples/checks.json) to `checks.local.json` and rep
 
 ```json
 [
-  {"name": "readiness", "url": "http://127.0.0.1:8080/ready", "contains": "status=ready"},
+  {"name": "readiness", "url": "http://127.0.0.1:8080/ready", "contains": "status=ready", "timeout": "750ms"},
   {"name": "metrics", "url": "http://127.0.0.1:8080/metrics", "expect": 401},
   {"name": "login", "url": "http://127.0.0.1:8080/login", "expect": 302}
 ]
@@ -41,7 +41,9 @@ Copy [examples/checks.json](examples/checks.json) to `checks.local.json` and rep
 ./probegrid -workers 2 -timeout 5s -json - < checks.local.json > report.json
 ```
 
-Each check sends one GET with a default deadline of 3 seconds. Up to four checks run at once by default, with a configurable limit of 1–64. Results stay in input order.
+The second command gives readiness 750 ms and the other two endpoints 5 seconds each. A check’s `timeout` overrides `-timeout`, which defaults to 3 seconds. The clock starts when a worker picks up the check and covers the GET and any body match.
+
+Up to four checks run at once by default, with a configurable limit of 1–64. Results stay in input order.
 
 | Field | Rule |
 | --- | --- |
@@ -49,6 +51,7 @@ Each check sends one GET with a default deadline of 3 seconds. Up to four checks
 | `url` | Absolute HTTP or HTTPS URL without embedded credentials or fragments. |
 | `expect` | Exact status from 200 to 599. Defaults to 200. |
 | `contains` | Optional case-sensitive substring in the first 64 KiB of the body. |
+| `timeout` | Optional positive duration string, such as `"750ms"` or `"5s"`. |
 
 Use trusted configuration files only. The runner can reach private endpoints. Reports omit URLs and response bodies.
 

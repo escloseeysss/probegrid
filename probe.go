@@ -44,6 +44,9 @@ func runChecks(ctx context.Context, checks []check, workers int, timeout time.Du
 }
 
 func probe(parent context.Context, client *http.Client, c check, timeout time.Duration) (out result) {
+	if c.Timeout > 0 {
+		timeout = c.Timeout
+	}
 	start := time.Now()
 	ctx, cancel := context.WithTimeout(parent, timeout)
 	defer cancel()

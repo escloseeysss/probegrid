@@ -1,5 +1,5 @@
 [
-  {"name": "readiness", "url": "http://127.0.0.1:8080/ready", "contains": "status=ready"},
+  {"name": "readiness", "url": "http://127.0.0.1:8080/ready", "contains": "status=ready", "timeout": "750ms"},
   {"name": "metrics", "url": "http://127.0.0.1:8080/metrics", "expect": 401},
   {"name": "login", "url": "http://127.0.0.1:8080/login", "expect": 302}
 ]

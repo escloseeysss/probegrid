@@ -24,7 +24,7 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	flags := flag.NewFlagSet("probegrid", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	workers := flags.Int("workers", 4, "concurrent requests (1-64)")
-	timeout := flags.Duration("timeout", 3*time.Second, "deadline per request")
+	timeout := flags.Duration("timeout", 3*time.Second, "default request timeout when a check omits timeout")
 	jsonOut := flags.Bool("json", false, "write a JSON report")
 	demo := flags.Bool("demo", false, "use a temporary local server")
 	flags.Usage = func() {
