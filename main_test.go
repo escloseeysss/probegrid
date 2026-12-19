@@ -160,3 +160,44 @@ func TestWorkerLimitAndOrder(t *testing.T) {
 		}
 	}
 }
+
+func TestInvalidTimeouts(t *testing.T) {
+	for _, value := range []string{`null`, `""`, `0`, `500`, `"1"`, `"0s"`, `"-1s"`, `"999999999h"`} {
+		raw := fmt.Sprintf(`[{"name":"api","url":"https://example.test","timeout":%s}]`, value)
+		var out, stderr bytes.Buffer
+		exit := run(t.Context(), []string{"-"}, strings.NewReader(raw), &out, &stderr)
+		if exit != 2 || out.Len() != 0 || !strings.Contains(stderr.String(), "api: timeout") {
+			t.Errorf("timeout %s: exit %d, stdout %q, stderr %q", value, exit, out.String(), stderr.String())
+		}
+	}
+}
+
+type deadlineRecorder struct{ deadline time.Time }
+
+func (r *deadlineRecorder) RoundTrip(req *http.Request) (*http.Response, error) {
+	r.deadline, _ = req.Context().Deadline()
+	return &http.Response{StatusCode: http.StatusOK, Body: http.NoBody}, nil
+}
+
+func TestPerCheckTimeout(t *testing.T) {
+	checks, err := readChecks(strings.NewReader(`[
+        {"name":"ready","url":"https://example.test","timeout":"750ms"},
+        {"name":"default","url":"https://example.test"},
+        {"name":"export","url":"https://example.test","timeout":"1m30s"}
+    ]`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	const fallback = 5 * time.Second
+	for i, want := range []time.Duration{750 * time.Millisecond, fallback, 90 * time.Second} {
+		// Inspect the outgoing request without sleeping or making a network call.
+		recorder := &deadlineRecorder{}
+		client := &http.Client{Transport: recorder}
+		before := time.Now()
+		result := probe(t.Context(), client, checks[i], fallback)
+		after := time.Now()
+		if !result.OK || recorder.deadline.Before(before.Add(want)) || recorder.deadline.After(after.Add(want)) {
+			t.Errorf("%s: deadline %v outside expected range for %v, result %+v", checks[i].Name, recorder.deadline, want, result)
+		}
+	}
+}
