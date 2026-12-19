@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="268" viewBox="0 0 1200 268" role="img" aria-labelledby="title">
+<title id="title">Probegrid — Go   +   HTTP</title>
+<defs>
+<linearGradient id="night"><stop stop-color="#0c1525"/><stop offset="1" stop-color="#101e33"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#56e6bf" stop-opacity=".16"/><stop offset="1" stop-color="#56e6bf" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="96" height="48" patternUnits="userSpaceOnUse"><path d="M0 0L96 48M0 48L96 0" fill="none" stroke="#86b9ed" stroke-opacity=".14"/><circle cx="48" cy="24" r="1.8" fill="#7494b4" fill-opacity=".4"/></pattern>
+<linearGradient id="fade"><stop stop-color="#0c1525"/><stop offset=".37" stop-color="#0e1828"/><stop offset=".67" stop-color="#0e1828" stop-opacity="0"/></linearGradient>
+<clipPath id="frame"><rect width="1200" height="268" rx="24"/></clipPath>
+</defs>
+<g clip-path="url(#frame)" stroke-linejoin="round" stroke-linecap="round">
+<rect width="1200" height="268" fill="url(#night)"/>
+<rect width="1200" height="268" fill="url(#grid)"/>
+<rect width="1200" height="268" fill="url(#fade)"/>
+<ellipse cx="918" cy="134" rx="285" ry="200" fill="url(#halo)"/>
+<g transform="translate(0 0) scale(1)">
+<path d="M65 53l10 9 -10 9M82 71h13" fill="none" stroke="#56e6bf" stroke-width="4" opacity="1" />
+<text x="115" y="70" font-family="Menlo, Consolas, monospace" font-size="20" fill="#56e6bf" font-weight="700" letter-spacing="1.2" xml:space="preserve">03   /   SMOKE TESTS</text>
+<text x="58" y="160" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="78" fill="#f1f7ff" font-weight="700" letter-spacing="-3" xml:space="preserve">Probegrid</text>
+<text x="62" y="217" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#bcd0e6" font-weight="400" letter-spacing="0" xml:space="preserve">Go   +   HTTP</text>
+<g transform="translate(934 144) scale(1.28)">
+<ellipse rx="153" ry="76.5" fill="none" stroke="#56e6bf" opacity=".5" stroke-width="1.5" stroke-dasharray="6 6"/>
+<ellipse rx="102" ry="51.0" fill="none" stroke="#56e6bf" opacity=".5" stroke-width="1.5" stroke-dasharray="6 6"/>
+<ellipse rx="51" ry="25.5" fill="none" stroke="#56e6bf" opacity=".5" stroke-width="1.5" stroke-dasharray="6 6"/>
+<circle cx="-120" cy="46" r="14" opacity="0.08" fill="#56e6bf"/>
+<circle cx="-120" cy="46" r="8" opacity="0.18" fill="#56e6bf"/>
+<circle cx="-120" cy="46" r="4" opacity="1" fill="#56e6bf"/>
+<circle cx="95" cy="-34" r="14" opacity="0.08" fill="#56e6bf"/>
+<circle cx="95" cy="-34" r="8" opacity="0.18" fill="#56e6bf"/>
+<circle cx="95" cy="-34" r="4" opacity="1" fill="#56e6bf"/>
+<circle cx="135" cy="35" r="14" opacity="0.08" fill="#56e6bf"/>
+<circle cx="135" cy="35" r="8" opacity="0.18" fill="#56e6bf"/>
+<circle cx="135" cy="35" r="4" opacity="1" fill="#56e6bf"/>
+<circle cx="-64" cy="-14" r="14" opacity="0.08" fill="#56e6bf"/>
+<circle cx="-64" cy="-14" r="8" opacity="0.18" fill="#56e6bf"/>
+<circle cx="-64" cy="-14" r="4" opacity="1" fill="#56e6bf"/>
+</g>
+<path d="M637 194l93 -46h54l19 -26 15 26h46l24 -68 35 128 37 -168 34 134 17 -26h65l21 -40 18 40h120" fill="none" stroke="#56e6bf" stroke-width="10" opacity="0.07" />
+<path d="M637 194l93 -46h54l19 -26 15 26h46l24 -68 35 128 37 -168 34 134 17 -26h65l21 -40 18 40h120" fill="none" stroke="#56e6bf" stroke-width="2.3" opacity="0.96" />
+<circle cx="730" cy="148" r="14" opacity="0.08" fill="#56e6bf"/>
+<circle cx="730" cy="148" r="8" opacity="0.18" fill="#56e6bf"/>
+<circle cx="730" cy="148" r="4" opacity="1" fill="#56e6bf"/>
+<circle cx="888" cy="80" r="14" opacity="0.08" fill="#56e6bf"/>
+<circle cx="888" cy="80" r="8" opacity="0.18" fill="#56e6bf"/>
+<circle cx="888" cy="80" r="4" opacity="1" fill="#56e6bf"/>
+<circle cx="960" cy="40" r="14" opacity="0.08" fill="#56e6bf"/>
+<circle cx="960" cy="40" r="8" opacity="0.18" fill="#56e6bf"/>
+<circle cx="960" cy="40" r="4" opacity="1" fill="#56e6bf"/>
+<circle cx="1097" cy="108" r="14" opacity="0.08" fill="#56e6bf"/>
+<circle cx="1097" cy="108" r="8" opacity="0.18" fill="#56e6bf"/>
+<circle cx="1097" cy="108" r="4" opacity="1" fill="#56e6bf"/>
+<circle cx="1150" cy="148" r="14" opacity="0.08" fill="#56e6bf"/>
+<circle cx="1150" cy="148" r="8" opacity="0.18" fill="#56e6bf"/>
+<circle cx="1150" cy="148" r="4" opacity="1" fill="#56e6bf"/>
+</g>
+</g>
+</svg>

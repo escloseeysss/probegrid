@@ -1,0 +1,7 @@
+/probegrid
+/probegrid.exe
+/*.out
+/.cache/
+/checks.local.json
+report.json
+.DS_Store
